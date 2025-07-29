@@ -1,0 +1,14 @@
+--> Filestream s=accept three arguments filepath , create/read mode , file access (it can be read or write )
+--> StreamReader & StreamWriter me file create wala system nh9 huta agr nhi create tu file path du automatically bn jayegi 
+--> StreamReader cant create File it can just read the file.
+-->  Modes of File 
+Create	Creates a new file or overwrites if it exists
+CreateNew	Creates a new file, throws error if it exists
+Open	Opens an existing file
+OpenOrCreate	Opens if exists, creates if not
+Append	Opens file and writes to the end
+Truncate	Opens existing file and clears contents
+
+-----
+Difference between close \7 using in file streaming 
+
