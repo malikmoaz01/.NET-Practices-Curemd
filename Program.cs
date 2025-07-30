@@ -5,8 +5,7 @@ using System.Linq;
 using System.Globalization;
 
 namespace PatientVisitManager
-{
-    // Enum for visit types
+{ 
     public enum VisitType
     {
         Consultation,
@@ -15,8 +14,7 @@ namespace PatientVisitManager
         CheckUp,
         Surgery
     }
-
-    // Patient Visit class
+ 
     public class PatientVisit
     {
         public int Id { get; set; }
@@ -69,16 +67,14 @@ namespace PatientVisitManager
             return $"ID: {Id} | Patient: {PatientName} | Date: {VisitDate:yyyy-MM-dd} | Type: {Type} | Doctor: {DoctorName}";
         }
     }
-
-    // Command interface for undo/redo functionality
+ 
     public interface ICommand
     {
         void Execute();
         void Undo();
         string Description { get; }
     }
-
-    // Add visit command
+ 
     public class AddVisitCommand : ICommand
     {
         private readonly VisitManager _manager;
@@ -103,8 +99,7 @@ namespace PatientVisitManager
             _manager.DeleteVisitInternal(_visit.Id);
         }
     }
-
-    // Update visit command
+ 
     public class UpdateVisitCommand : ICommand
     {
         private readonly VisitManager _manager;
@@ -132,8 +127,7 @@ namespace PatientVisitManager
             _manager.UpdateVisitInternal(_oldVisit);
         }
     }
-
-    // Delete visit command
+ 
     public class DeleteVisitCommand : ICommand
     {
         private readonly VisitManager _manager;
@@ -159,8 +153,7 @@ namespace PatientVisitManager
             _manager.AddVisitInternal(_visit);
         }
     }
-
-    // Visit Manager class
+ 
     public class VisitManager
     {
         private readonly List<PatientVisit> _visits;
@@ -183,9 +176,7 @@ namespace PatientVisitManager
         {
             command.Execute();
             _undoStack.Push(command);
-            _redoStack.Clear(); // Clear redo stack when new command is executed
-
-            // Limit undo history to 10 actions
+            _redoStack.Clear(); 
             if (_undoStack.Count > 10)
             {
                 var tempStack = new Stack<ICommand>();
@@ -233,8 +224,7 @@ namespace PatientVisitManager
             SaveData();
             NotificationSystem.ShowNotification($"Redone: {command.Description}");
         }
-
-        // Internal methods used by commands
+ 
         public void AddVisitInternal(PatientVisit visit)
         {
             if (visit.Id == 0)
@@ -258,8 +248,7 @@ namespace PatientVisitManager
         {
             _visits.RemoveAll(v => v.Id == id);
         }
-
-        // Public methods that use commands
+ 
         public void AddVisit(PatientVisit visit)
         {
             var command = new AddVisitCommand(this, visit);
